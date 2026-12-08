@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3d0a0d">
+  <meta name="robots" content="noindex">
+  <title>Panel de gestión · Monchi Dough Coffee &amp; Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+  <!-- Inicio de sesión del panel: el panel no se carga hasta que el usuario y la contraseña sean correctos -->
+  <div class="login-screen" id="loginScreen" style="display:none">
+    <form class="login-card" id="loginForm" autocomplete="on">
+      <img src="img/logo.png" alt="Monchi" width="72" height="72">
+      <span class="eyebrow">ACCESO RESTRINGIDO</span>
+      <h1>Panel de gestión</h1>
+      <p>Ingresa tu usuario y contraseña para acceder al panel de Monchi.</p>
+      <label>Usuario<input name="user" required autocomplete="username" autocapitalize="off"></label>
+      <label>Contraseña<input name="pass" type="password" required autocomplete="current-password"></label>
+      <label class="login-check"><input type="checkbox" id="showPass"> Mostrar contraseña</label>
+      <p class="login-msg" id="loginMsg" role="alert"></p>
+      <button class="button button-dark" type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <!-- Panel administrativo (página independiente de la tienda; comparte los datos con index.html) -->
+  <div class="admin-screen" id="adminScreen">
+    <aside class="admin-sidebar">
+      <a class="brand admin-brand" href="admin.html"><img class="brand-logo" src="img/logo.png" alt="" width="44" height="44"><span>Monchi Dough<small>panel de gestión</small></span></a>
+      <div class="admin-user"><div class="user-avatar">A</div><div><strong>Administración</strong><small>Panel de demostración</small></div></div>
+      <nav class="admin-nav" id="adminNav">
+        <button class="active" data-view="dashboard">▦ <span>Resumen</span></button>
+        <button data-view="products">▧ <span>Productos</span></button>
+        <button data-view="categories">◫ <span>Categorías</span></button>
+        <button data-view="orders">☷ <span>Pedidos</span></button>
+        <button data-view="payments">＄ <span>Pagos</span></button>
+        <button data-view="deliveries">➜ <span>Entregas</span></button>
+        <button data-view="customers">♙ <span>Clientes</span></button>
+        <button data-view="messages">✉ <span>Mensajes</span></button>
+        <button data-view="reports">▥ <span>Reportes</span></button>
+        <button data-view="settings">⚙ <span>Configuración</span></button>
+        <button data-view="users">♙ <span>Usuarios y permisos</span></button>
+      </nav>
+      <a class="back-store" id="backToStore" href="inicio.html">← Volver a la tienda</a>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div><button class="mobile-admin-menu" id="adminMenuToggle" aria-label="Abrir menú">☰</button><span class="eyebrow">PANEL DE CONTROL</span><h1 id="adminPageTitle">Resumen general</h1></div>
+        <div class="admin-top-actions"><span class="sync-chip" title="Este panel lee y guarda los mismos datos que la tienda">● Conectado con la tienda</span><a class="view-store" href="inicio.html" target="_blank" rel="noopener">Ver tienda ↗</a><span class="admin-date" id="adminDate"></span><button class="admin-avatar" aria-label="Administración">A</button><input type="file" id="profilePhotoInput" accept="image/png,image/jpeg,image/webp" hidden></div>
+      </header>
+      <div class="admin-content" id="adminContent"></div>
+    </div>
+  </div>
+
+  <!-- Formulario reutilizable de producto/categoría -->
+  <div class="modal-backdrop hidden" id="adminFormModal"><section class="modal" role="dialog" aria-modal="true"><button class="modal-close" data-close="adminFormModal">×</button><span class="eyebrow">GESTIÓN DE MONCHI</span><h2 id="adminFormTitle">Nuevo registro</h2><form id="adminForm" class="stack-form"></form></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

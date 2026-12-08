@@ -1,0 +1,15 @@
+-- Referencia de la migración ya aplicada en la base monchi_coffee_bakerypnd.
+-- En esta instalación NO volver a ejecutar: la tabla repartidores y la columna
+-- pedidos.id_repartidor ya fueron creadas y verificadas.
+-- Si se instala en una base NUEVA, adaptar y ejecutar una sola vez:
+-- INSERT IGNORE INTO roles (nombre) VALUES ('Repartidor');
+-- CREATE TABLE repartidores (
+--   id_repartidor INT AUTO_INCREMENT PRIMARY KEY,
+--   id_usuario INT NOT NULL UNIQUE,
+--   estado ENUM('Activo','Inactivo') NOT NULL DEFAULT 'Activo',
+--   fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+--   CONSTRAINT fk_repartidores_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
+-- );
+-- ALTER TABLE pedidos ADD COLUMN id_repartidor INT NULL;
+-- ALTER TABLE pedidos ADD INDEX idx_pedidos_repartidor (id_repartidor);
+-- ALTER TABLE pedidos ADD CONSTRAINT fk_pedidos_repartidor FOREIGN KEY (id_repartidor) REFERENCES repartidores(id_repartidor);
