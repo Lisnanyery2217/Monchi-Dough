@@ -2,7 +2,7 @@
 /* Monchi - TIENDA (index.html).
    Usa los datos compartidos de js/data.js y registra las compras en MySQL. */
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let cart = load('molchi_cart', []);
 
